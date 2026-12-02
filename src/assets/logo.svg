@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="361" height="126" viewBox="52 36 361 126" role="img" aria-labelledby="title desc">
+  <title id="title">Movie Studio logo</title>
+  <desc id="desc">A rounded clapperboard and play symbol beside bold Movie Studio lettering in an ocean gradient.</desc>
+  <defs>
+    <linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#a5f3fc"/>
+      <stop offset="75%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#a5f3fc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(54 25)">
+    <rect x="5" y="36" width="119" height="94" rx="20" fill="none" stroke="url(#ocean)" stroke-width="9"/>
+    <path d="M9 43 L114 18 Q122 16 125 25 L130 46 L13 73 Z" fill="#0b1120" stroke="url(#ocean)" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M30 39 L49 60 M70 29 L89 50 M107 22 L122 42" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round"/>
+    <path d="M52 80 Q52 72 60 76 L94 96 Q102 101 94 106 L60 126 Q52 131 52 121 Z" fill="url(#ocean)" transform="translate(0 -6)"/>
+  </g>
+  <g transform="translate(208 0) skewX(-6)">
+    <text x="0" y="91" font-family="Arial, Helvetica, sans-serif" font-size="69" font-weight="900" letter-spacing="-3" fill="url(#letter)">MOVIE</text>
+    <text x="5" y="138" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" letter-spacing="8" fill="#e2e8f0">STUDIO</text>
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+.movie_list_header {
+    padding: 10px 30px;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.movie_list_heading {
+    font-size: 26px;
+    color: var(--heading_color);
+}
+
+.movie_filter {
+    list-style: none;
+    font-size: 18px;
+}
+
+.movie_filter_item {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.movie_filter_item.active {
+   border-bottom: 2px solid #e6e6e6;
+    font-weight: 500;
+}
+.movie_sorting {
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: inherit;
+    height: 30px;
+    padding: 0px 5px;
+    margin: 0px 10px;
+}
+
+.movie_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    justify-items: start;
+}
+.movie_list {
+    width: 100%;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+
+.movie_list_fs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* Movie loading and empty results */
+
+.movie_status {
+    text-align: center;
+    padding: 40px 20px;
+    color: inherit;
+    opacity: 0.7;
+    font-size: 16px;
+}
+
+/* API error message */
+
+.movie_error {
+    text-align: center;
+    padding: 40px 20px;
+    color: #ef4444;
+    font-size: 16px;
+}
+
+/* Disabled sorting dropdown */
+
+.movie_sorting:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .movie_list_header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .movie_list_fs {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+@media (max-width: 768px) {
+    .movie_list {
+        padding: 15px 20px;
+    }
+
+    .movie_cards {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .movie_list {
+        padding: 10px 15px;
+    }
+
+    .movie_cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
