@@ -1,13 +1,24 @@
-# 🎬 Movie Studio
 
-**Discover something extraordinary.**
+<div align="center">
 
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![TMDB](https://img.shields.io/badge/TMDB-01B4E4?style=flat-square&logo=themoviedatabase&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In_Development-orange?style=flat-square)
+  <h1>🎬 Movie Studio</h1>
+
+  <p>Discover something extraordinary.</p>
+
+  <img src="https://img.shields.io/badge/React-287E9B?style=flat-square" alt="React" />
+  <img src="https://img.shields.io/badge/JavaScript-A18B32?style=flat-square" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Vite-7955CC?style=flat-square" alt="Vite" />
+  <img src="https://img.shields.io/badge/CSS3-2563EB?style=flat-square" alt="CSS3" />
+  <img src="https://img.shields.io/badge/TMDB-398574?style=flat-square" alt="TMDB" />
+  <img src="https://img.shields.io/badge/Git-C24124?style=flat-square" alt="Git" />
+
+  <p>🚧 Under active development</p>
+
+</div>
+
+---
+
+
 
 ## Introduction
 
