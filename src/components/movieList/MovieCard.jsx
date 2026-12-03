@@ -1,6 +1,4 @@
 
-import React from 'react';
-
 import './MovieCard.css';
 import Star from '../../assets/bluestar.png';
 import NoPoster from '../../assets/poster-not-available.svg';
