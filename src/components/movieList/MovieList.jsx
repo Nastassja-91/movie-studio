@@ -48,7 +48,7 @@ const MovieList = ({ type, title }) => {
                 tomorrow.setDate(tomorrow.getDate() + 1);
 
                 const futureDate = new Date();
-                futureDate.setDate(futureDate.getDate() + 90);
+                futureDate.setDate(futureDate.getDate() + 180);
 
 
                 // COMMON API PARAMETERS
@@ -65,6 +65,7 @@ const MovieList = ({ type, title }) => {
                 if (type === "popular") {
                     params.set("sort_by", "popularity.desc");
                     params.set("primary_release_date.lte", today);
+                    params.set("vote_count.gte", "50");
                 }
 
 
@@ -78,15 +79,29 @@ const MovieList = ({ type, title }) => {
 
                 // UPCOMING MOVIES
                 else if (type === "upcoming") {
-                    params.set("sort_by", "primary_release_date.asc");
+                    params.set("sort_by", "popularity.desc");/*Most popular upcoming movies*/
 
                     params.set(
-                        "primary_release_date.gte",
+                        "region", "US"/*Filter by region to get upcoming movies in the US only*/
+                    );
+                    params.set(
+                        "with_release_type", "2|3"/*limited theatrical releases*/
+                    );
+                    params.set(
+                        "primary_release_date.gte", /*Filter by release date to get movies releasing from tomorrow onwards*/
                         formatDate(tomorrow)
+                    );
+                    params.set(
+                        "primary_release_date.lte", /*Filter by release date to get movies releasing within the next 6 months*/
+                        formatDate(futureDate)
                     );
 
                     params.set(
-                        "primary_release_date.lte",
+                        "release_date.gte",
+                        formatDate(tomorrow)
+                    );
+                    params.set(
+                        "release_date.lte",
                         formatDate(futureDate)
                     );
                 }
@@ -108,9 +123,24 @@ const MovieList = ({ type, title }) => {
 
                 const data = await response.json();
 
-                const movieData = Array.isArray(data.results)
+                let movieData = Array.isArray(data.results)
                     ? data.results
                     : [];
+                /*validate upcoming movie dates */
+                if (type === "upcoming") {
+                    movieData = movieData.filter((movie) =>
+                        movie.release_date && 
+                        movie.release_date > today &&
+                        movie.release_date <= formatDate(futureDate)
+                    );
+                } 
+                /*validate already released movies */
+                else if (type === "popular" || type === "top_rated") {
+                    movieData = movieData.filter((movie) => 
+                        movie.release_date &&
+                        movie.release_date <= today
+                    );
+                }
 
                 setMovies(movieData);
 
