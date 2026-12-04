@@ -6,6 +6,10 @@ import './MovieList.css';
 import MovieCard from './MovieCard';
 import FilterGroup from './FilterGroup';
 import { formatDate } from '../../utils/formatDate';
+import {
+    filterMoviesByReleaseDate,
+    filterMoviesByRating
+} from '../../utils/filterMovies';
 
 const MovieList = ({ type, title }) => {
 
@@ -113,30 +117,24 @@ const MovieList = ({ type, title }) => {
 
 
                 const data = await response.json();
-
-                let movieData = Array.isArray(data.results)
+                /*!!!!!!!!!!!!!!!!!!!!`!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
+                // VALIDATE API RESPONSE
+                const movieData = Array.isArray(data.results)
                     ? data.results
                     : [];
-                /*validate upcoming movie dates */
-                if (type === "upcoming") {
-                    movieData = movieData.filter((movie) =>
-                        movie.release_date && 
-                        movie.release_date > today &&
-                        movie.release_date <= formatDate(futureDate)
-                    );
-                } 
-                /*validate already released movies */
-                else if (type === "popular" || type === "top_rated") {
-                    movieData = movieData.filter((movie) => 
-                        movie.release_date &&
-                        movie.release_date <= today
-                    );
-                }
 
-                setMovies(movieData);
+                // VALIDATE MOVIE RELEASE DATES
+                const validatedMovies = filterMoviesByReleaseDate(
+                    movieData,
+                    type,
+                    today,
+                    formatDate(futureDate)
+                );
 
-                console.log(type, movieData);
+                setMovies(validatedMovies);
 
+                console.log(type, validatedMovies);
+                                
             } catch (error) {
 
                 if (error.name !== "AbortError") {
@@ -168,14 +166,12 @@ const MovieList = ({ type, title }) => {
     // FILTER AND SORT MOVIES
     const filterMovies = useMemo(() => {
 
-        let result = [...movies];
-
-        // Filter by rating
-        if (type !== "upcoming") {
-            result = result.filter(
-                (movie) => movie.vote_average >= minRating
-            );
-        }
+        //Apply rating filter
+        let result = filterMoviesByRating(
+            movies,
+            minRating,
+            type
+        );
 
         // Sort the filtered movies
         if (sort.by !== "default") {
