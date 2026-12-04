@@ -37,6 +37,7 @@ The project is currently evolving into a personalized movie platform with advanc
 - [Environment Variables](#environment-variables)
 - [Documentation](#documentation)
 - [Roadmap](#roadmap)
+- [Testing & Quality Assurance](#testing--quality-assurance)
 - [Acknowledgments](#acknowledgments)
 - [License](#license)
 
@@ -155,6 +156,14 @@ Additional technical documentation will be introduced as the project evolves, co
 - [ ] User authentication and cloud storage
 - [ ] Responsive design and accessibility testing
 - [ ] Production deployment
+
+## Testing & Quality Assurance
+
+Movie Studio follows a structured testing strategy to ensure
+code quality, reliability, and maintainability.
+
+- [Testing Strategy](./docs/testing/README.md)
+- [Manual Testing Results](./docs/testing/manual-testing.md)
 
 ## Acknowledgments
 
