@@ -10,11 +10,11 @@ This directory contains project planning, governance, requirements, risk managem
 
 | Document | Description | Status |
 |---|---|---|
+| [Project Management Plan](./Movie_Studio_Project_Management_Plan.pdf) | Project charter, scope, roadmap, budget, risks and governance | Draft v1.0 |
 | [Master Project Tracker](./Movie_Studio_Master_Project_Tracker.xlsx) | Schedule, milestones, backlog, risks, budget and progress tracking | Active v1.0 |
-| Master Project Tracker | Schedule, milestones, backlog, and progress tracking | Planned |
-| Risk Register | Project risks and mitigation strategies | Planned |
-| Sprint Reports | Development progress and sprint outcomes | Planned |
-| Change Log | Scope changes and project decisions | Planned |
+| Risk Register | Project risks and mitigation strategies | Available in tracker |
+| Sprint Reports | Development progress and sprint outcomes | Available in tracker |
+| Change Log | Scope changes and project decisions | Available in tracker |
 
 ## Project Objectives
 
