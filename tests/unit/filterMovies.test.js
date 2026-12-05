@@ -64,8 +64,21 @@ describe('filterMoviesByReleaseDate', () => {
 
         expect(result.map(movie => movie.id))
             .toEqual([1, 2]);
-    });
 
+    });
+    // NEW FALLBACK TEST
+    it('returns the original movies for an unsupported movie type', () => {
+
+        const result = filterMoviesByReleaseDate(
+            movies,
+            "unknown",
+            today,
+            futureDate
+        );
+
+        expect(result).toBe(movies);
+
+    });
 
     it('returns released movies for top rated category', () => {
 

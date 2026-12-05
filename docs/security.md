@@ -97,3 +97,45 @@ Automated functional testing is pending.
 
 Regular dependency audits will be performed throughout
 the development lifecycle.
+
+## Dependency Vulnerability Remediation — minimatch
+
+### Vulnerability Details
+
+- Date: December 4, 2026
+- Package: minimatch
+- Severity: Low
+- Vulnerable version: 11.0.9
+- Target patched version: 11.0.10
+- Dependency type: Transitive development dependency
+- Parent dependency: ESLint 10.15.0
+- Advisory: GHSA-3924-r96c-gp9w
+- Status: Resolved
+
+### Investigation
+
+The vulnerability was reported during a dependency audit following the installation of the Vitest V8 coverage provider.
+
+The dependency chain was investigated using `npm explain minimatch`, which identified ESLint as the parent dependency.
+
+The production dependency audit reported zero known vulnerabilities.
+
+### Remediation
+
+The proposed dependency changes were reviewed using `npm audit fix --dry-run`.
+
+The vulnerability was resolved using `npm audit fix` without forcing breaking dependency updates.
+
+### Post-Remediation Verification
+
+| Validation | Result |
+|---|---|
+| Dependency audit | 0 vulnerabilities |
+| Production dependency audit | 0 vulnerabilities |
+| Automated unit tests | 25/25 passed |
+| ESLint validation | Passed |
+| Production build | Passed |
+
+### Conclusion
+
+The reported vulnerability was successfully resolved. All existing automated tests, linting checks, and production build validation passed following remediation.

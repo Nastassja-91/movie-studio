@@ -178,3 +178,66 @@ The sorting utility passed all implemented unit tests
 and the application passed the performed regression checks.
 The refactoring improves modularity, maintainability,
 and testability.
+
+## COV-001: Code Coverage Validation
+
+### Objective
+
+Measure automated unit test coverage and establish minimum coverage requirements to reduce regression risks.
+
+### Testing Tools
+
+- Vitest v5.1.2
+- V8 Coverage Provider
+- ESLint
+- Vite
+
+### Coverage Scope
+
+- `src/utils/formatDate.js`
+- `src/utils/filterMovies.js`
+- `src/utils/sortMovies.js`
+
+### Execution Command
+
+`npm run test:coverage`
+
+### Coverage Results
+
+| Metric | Initial Coverage | Final Coverage | Threshold |
+|---|---:|---:|---:|
+| Statements | 95.45% | 100% | 90% |
+| Branches | 93.33% | 100% | 90% |
+| Functions | 100% | 100% | 90% |
+| Lines | 95.45% | 100% | 90% |
+
+### Test Summary
+
+- Test suites: 3
+- Total unit tests: 26
+- Passed: 26
+- Failed: 0
+- Execution time: 2.01 seconds
+- Status: PASSED
+
+### Coverage Improvement
+
+The initial coverage report identified an untested fallback path in `filterMovies.js`.
+
+An additional unit test was implemented to verify that unsupported movie categories return the original movie array without applying release-date restrictions.
+
+Following this improvement, all three utility files achieved 100% coverage across all measured metrics.
+
+### Regression Prevention
+
+Minimum coverage thresholds of 90% are configured in `vitest.config.js`.
+
+The coverage command fails when any configured coverage metric falls below its required threshold.
+
+### Limitations
+
+The current coverage report measures JavaScript utility functions only. React component, API integration, and end-to-end testing will be introduced in subsequent development phases.
+
+### Evidence
+
+![Utility Code Coverage](screenshots/COV-001-utility-coverage.png)
