@@ -18,7 +18,14 @@
 
 ---
 
+## Project Management
 
+Movie Studio follows a structured project management approach covering scope, schedule, budget, quality, risk management, and incremental product delivery.
+
+- [Project Management Documentation](./docs/project-management/README.md)
+- [Project Management Plan — PDF](./docs/project-management/Movie_Studio_Project_Management_Plan.pdf)
+
+The project combines software engineering, Agile-inspired delivery, quality assurance, artificial intelligence, cloud infrastructure, and product management practices.
 
 ## Introduction
 
