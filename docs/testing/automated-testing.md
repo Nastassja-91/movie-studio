@@ -241,3 +241,85 @@ The current coverage report measures JavaScript utility functions only. React co
 ### Evidence
 
 ![Utility Code Coverage](screenshots/COV-001-utility-coverage.png)
+
+
+---
+
+## CI-001: Continuous Integration Workflow Validation
+
+### Objective
+
+Verify that automated quality checks execute successfully
+in an independent GitHub Actions environment.
+
+### Environment
+
+- Platform: GitHub Actions
+- Operating system: Ubuntu
+- Project Node.js version: 22.23.5
+- Branch: `feature/premium-ui`
+- Workflow: `.github/workflows/ci.yml`
+- Checkout action: `actions/checkout@v5`
+- Node.js setup action: `actions/setup-node@v5`
+
+### Automated Quality Checks
+
+| Check | Result |
+|---|---|
+| Reproducible dependency installation | Passed |
+| Dependency security audit | Passed |
+| ESLint validation | Passed |
+| Unit testing | Passed |
+| Code coverage thresholds | Passed |
+| Production build | Passed |
+
+### Initial Validation Results
+
+- Test files: 3 passed
+- Unit tests: 26 passed
+- Dependency vulnerabilities: 0
+- Statement coverage: 100%
+- Branch coverage: 100%
+- Function coverage: 100%
+- Line coverage: 100%
+- Minimum utility coverage threshold: 90%
+
+Coverage applies to the tested utility modules,
+not the entire application.
+
+### Issue Identified
+
+The initial workflow generated a Node.js 20 runtime
+deprecation warning associated with:
+
+- `actions/checkout@v4`
+- `actions/setup-node@v4`
+
+### Resolution
+
+Both GitHub Actions were upgraded to version 5,
+which targets the Node.js 24 runtime.
+
+The application's configured Node.js version
+remained unchanged.
+
+### Regression Validation
+
+- Initial workflow commit: `c4c4803`
+- Updated workflow commit: `ed18476`
+- Workflow execution: Passed
+- Execution steps: 11/11 passed
+- Deprecation warning: Resolved
+- Job duration: 18 seconds
+
+### Final Status
+
+**PASSED**
+
+### Evidence
+
+![Initial CI workflow](screenshots/CI-001-workflow-validation.png)
+
+![CI execution logs](screenshots/CI-001-workflow-logs.png)
+
+![Runtime upgrade validation](screenshots/CI-001-runtime-validation.png)
