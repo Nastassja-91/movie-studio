@@ -1,6 +1,6 @@
 
 import { useEffect, useState, useMemo } from 'react';
-import _ from 'lodash';
+
 
 import './MovieList.css';
 import MovieCard from './MovieCard';
@@ -10,6 +10,7 @@ import {
     filterMoviesByReleaseDate,
     filterMoviesByRating
 } from '../../utils/filterMovies';
+import { sortMovies } from "../../utils/sortMovies";
 
 const MovieList = ({ type, title }) => {
 
@@ -117,7 +118,7 @@ const MovieList = ({ type, title }) => {
 
 
                 const data = await response.json();
-                /*!!!!!!!!!!!!!!!!!!!!`!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
+
                 // VALIDATE API RESPONSE
                 const movieData = Array.isArray(data.results)
                     ? data.results
@@ -174,13 +175,7 @@ const MovieList = ({ type, title }) => {
         );
 
         // Sort the filtered movies
-        if (sort.by !== "default") {
-            result = _.orderBy(
-                result,
-                [sort.by],
-                [sort.order]
-            );
-        }
+        result = sortMovies(result, sort);
 
         return result;
 
