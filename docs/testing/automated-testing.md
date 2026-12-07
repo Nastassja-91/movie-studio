@@ -323,3 +323,72 @@ remained unchanged.
 ![CI execution logs](screenshots/CI-001-workflow-logs.png)
 
 ![Runtime upgrade validation](screenshots/CI-001-runtime-validation.png)
+
+## Integration Testing — IT-001
+
+**Date:** December 6, 2026  
+**Status:** In Progress  
+**GitHub Issue:** #8  
+**Branch:** `feature/premium-ui`
+
+### Testing Infrastructure
+
+- React Testing Library
+- DOM Testing Library
+- Jest DOM matchers
+- User Event
+- jsdom
+- Vitest API mocking
+
+### Completed Implementation
+
+- Configured Vitest for React integration testing.
+- Created a centralized testing setup file.
+- Implemented two environment smoke tests.
+- Created reusable mock movie fixtures.
+- Implemented MovieList integration tests using mocked API responses.
+- Validated successful API response handling.
+- Validated HTTP 500 error handling.
+
+### Local Validation Results
+
+| Quality Check | Result |
+|---|---|
+| Unit tests | 26 passed |
+| Environment smoke tests | 2 passed |
+| Application integration tests | 2 passed |
+| Full regression suite | 30/30 passed |
+| Test files | 5/5 passed |
+| Utility statement coverage | 100% |
+| Utility branch coverage | 100% |
+| Utility function coverage | 100% |
+| Utility line coverage | 100% |
+| ESLint | Passed |
+| Dependency security audit | 0 vulnerabilities reported |
+| Production build | Passed |
+
+### Testing Evidence
+
+- [Integration environment smoke test](screenshots/IT-001-smoke-test-validation.png)
+
+### Remaining Work
+
+- Network failure handling
+- Loading state validation
+- Empty results handling
+- Invalid API response handling
+- Rating filter interactions
+- Movie sorting interactions
+- Release date validation
+- Category-specific API parameters
+- Upcoming movie controls
+- Request cancellation
+- Final integration testing validation
+
+### Limitations
+
+External API requests are mocked. These integration tests do not validate live TMDB API availability or connectivity.
+
+Code coverage currently applies to utility functions rather than the entire application.
+
+GitHub Actions CI validation for these changes is pending.
