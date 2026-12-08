@@ -114,4 +114,37 @@ describe('MovieList integration tests', () => {
     });
 
 
+    it('displays an error message when the network is failing', async () => {
+
+        // ARRANGE
+        fetch.mockRejectedValueOnce(new Error("Network failure"));
+
+        // ACT
+        render(
+            <MovieList
+                type="popular"
+                title="Popular Movies"
+            />
+        );
+
+        // ASSERT
+        expect(
+        	await screen.findByText(
+        		'Unable to load movies. Please try again later.'
+    		)
+	    ).toBeInTheDocument();
+
+
+        expect(
+            screen.queryByText('Loading movies...')
+        ).not.toBeInTheDocument();
+
+        expect(
+            screen.queryAllByRole('heading', { level: 3 })
+        ).toHaveLength(0);
+
+        expect(fetch).toHaveBeenCalledTimes(1);
+    });
+
+
 });
