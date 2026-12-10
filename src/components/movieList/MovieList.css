@@ -1,7 +1,11 @@
+
 .movie_list_header {
-    padding: 10px 30px;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    margin-bottom: 5px;
+    padding: 10px 0;
+    margin-bottom: 15px;
+    gap: 16px;
 }
 
 .movie_list_heading {
@@ -10,8 +14,12 @@
 }
 
 .movie_filter {
+    display: flex;
+    flex-wrap: wrap;
     list-style: none;
     font-size: 18px;
+    padding: 0;
+    margin: 0;
 }
 
 .movie_filter_item {
@@ -20,9 +28,10 @@
 }
 
 .movie_filter_item.active {
-   border-bottom: 2px solid #e6e6e6;
+    border-bottom: 2px solid #e6e6e6;
     font-weight: 500;
 }
+
 .movie_sorting {
     border: none;
     outline: none;
@@ -30,19 +39,28 @@
     font-size: 16px;
     font-weight: 500;
     font-family: inherit;
-    height: 30px;
-    padding: 0px 5px;
-    margin: 0px 10px;
+    height: 34px;
+    padding: 0 8px;
+    margin: 0;
+    max-width: 100%;
 }
 
 .movie_cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 20px;
-    justify-items: start;
+    justify-items: stretch;
 }
+
+.movie_cards > * {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
 .movie_list {
     width: 100%;
+    min-width: 0;
     padding: 20px 40px;
     box-sizing: border-box;
 }
@@ -53,7 +71,6 @@
     gap: 12px;
     flex-wrap: wrap;
 }
-
 
 /* Movie loading and empty results */
 
@@ -80,38 +97,73 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
-/* Responsive Design */
+
+/* Tablet responsive design */
 
 @media (max-width: 768px) {
+    .movie_list {
+        padding: 16px 20px;
+    }
+
     .movie_list_header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 15px;
+        gap: 12px;
+        padding: 8px 0;
+    }
+
+    .movie_list_heading {
+        font-size: 24px;
     }
 
     .movie_list_fs {
         width: 100%;
-        flex-wrap: wrap;
-    }
-}
-@media (max-width: 768px) {
-    .movie_list {
-        padding: 15px 20px;
+        gap: 10px;
     }
 
     .movie_cards {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-        gap: 15px;
+        gap: 16px;
     }
 }
 
+/* Mobile responsive design */
+
 @media (max-width: 480px) {
     .movie_list {
-        padding: 10px 15px;
+        padding: 12px 16px;
+    }
+
+    .movie_list_header {
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .movie_list_heading {
+        font-size: 22px;
     }
 
     .movie_cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
+    }
+
+    .movie_list_fs {
+        gap: 8px;
+    }
+
+    .movie_filter {
+        font-size: 14px;
+    }
+
+    .movie_filter_item {
+        padding: 5px 8px;
+    }
+
+    .movie_sorting {
+        flex: 1;
+        min-width: 0;
+        font-size: 16px;
+        height: 36px;
     }
 }
