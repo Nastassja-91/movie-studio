@@ -1,4 +1,17 @@
+
 .app {
-  display: grid;
-  grid-template-rows: 80px auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(80px, auto) 1fr;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 768px) {
+    .app {
+        grid-template-rows: auto 1fr;
+    }
 }
